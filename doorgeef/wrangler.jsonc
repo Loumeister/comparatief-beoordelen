@@ -1,0 +1,17 @@
+{
+  "name": "comparatief-beoordelen-doorgeef",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false }, // geen logboek
+  "durable_objects": {
+    "bindings": [
+      { "name": "DOOS", "class_name": "Doos" },
+      { "name": "REGISTER", "class_name": "Register" }
+    ]
+  },
+  // SQLite: de enige soort op de gratis laag
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Doos", "Register"] }],
+  "ratelimits": [{ "name": "NIEUW", "namespace_id": "2701", "simple": { "limit": 10, "period": 60 } }]
+}
